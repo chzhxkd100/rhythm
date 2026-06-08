@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cvapks0o0ncvf"]
+
+[ext_resource type="Script" uid="uid://rveob8icxlw5" path="res://Script/MainMenu.cs" id="1_sblpm"]
+[ext_resource type="Script" uid="uid://d1d8tckido285" path="res://Script/GameStartButton.cs" id="2_r34rm"]
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+ambient_light_source = 3
+
+[node name="Main" type="Node3D" unique_id=1985514195]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=750590284]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=29398703]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 5, 0)
+shadow_enabled = true
+
+[node name="MainMenu" type="CanvasLayer" parent="." unique_id=1846354182]
+script = ExtResource("1_sblpm")
+NextScenePath = "uid://naspsaah1onr"
+
+[node name="GameStartButton" type="Button" parent="MainMenu" unique_id=1672738078]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -15.5
+offset_right = 23.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "Start"
+script = ExtResource("2_r34rm")

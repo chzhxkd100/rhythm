@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://qkgqgu1jgs3m"]
+
+[ext_resource type="Script" uid="uid://0sqxjg3eh0l3" path="res://Script/UIManager.cs" id="1_udqeb"]
+[ext_resource type="Script" uid="uid://bsvvleeuux4hr" path="res://Script/DialogueUI.cs" id="2_o5eot"]
+
+[node name="UIManager" type="CanvasLayer" unique_id=888724070]
+script = ExtResource("1_udqeb")
+
+[node name="DialogueUI" type="Control" parent="." unique_id=1155388213]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -573.0
+offset_top = -175.0
+offset_right = 570.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 4
+script = ExtResource("2_o5eot")
+
+[node name="NameLabel" type="Label" parent="DialogueUI" unique_id=1044629973]
+layout_mode = 0
+offset_right = 153.0
+offset_bottom = 37.0
+text = "test label"
+
+[node name="ContentLabel" type="RichTextLabel" parent="DialogueUI" unique_id=784757491]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 39.0
+offset_right = 1141.0
+offset_bottom = 167.0
+text = "test text"

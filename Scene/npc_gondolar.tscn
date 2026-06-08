@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://3r24ckewftbc"]
+
+[ext_resource type="Script" uid="uid://cggn5t4yp1ke6" path="res://Script/NpcGondolar.cs" id="1_akpih"]
+[ext_resource type="PackedScene" uid="uid://dy6i7x5bdke6x" path="res://Scene/gondolar.tscn" id="2_akpih"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bsrkr"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gcvqh"]
+radius = 0.4765625
+height = 3.353653
+
+[node name="npc_gondolar" type="Node3D" unique_id=1853026604]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+script = ExtResource("1_akpih")
+Speed = 2.0
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1109000618]
+debug_enabled = true
+debug_path_custom_color = Color(0.72427875, 1.8915385e-05, 0.50933594, 1)
+
+[node name="VisualPivot" type="Node3D" parent="." unique_id=67585647]
+
+[node name="gondolar" parent="VisualPivot" unique_id=1438097835 instance=ExtResource("2_akpih")]
+transform = Transform3D(0.22918521, 0, 0.4443807, 0, 0.5, 0, -0.4443807, 0, 0.22918521, 0, 0, 0)
+
+[node name="Skeleton3D" parent="VisualPivot/gondolar/아마츄어" parent_id_path=PackedInt32Array(1438097835, 276925907) index="0" unique_id=1600848447]
+bones/0/position = Vector3(0.09295792, 2.1811695, 0.008543548)
+bones/0/rotation = Quaternion(0.053164728, -0.0020079867, 0.039845835, 0.9977884)
+bones/1/position = Vector3(0.09295788, 2.18117, 0.008543541)
+bones/1/rotation = Quaternion(-0.7267495, 0.2440494, 0.31794545, 0.55784035)
+bones/2/rotation = Quaternion(-0.5943584, -0.010365704, 0.020189065, 0.80388004)
+bones/3/rotation = Quaternion(-0.026604846, 0.0030683437, 0.08731053, 0.9958211)
+bones/4/rotation = Quaternion(0.027570082, -0.001338611, -0.15961516, 0.98679334)
+bones/5/position = Vector3(0.09295791, 2.1811697, 0.008543525)
+bones/5/rotation = Quaternion(0.2647479, 0.5508683, 0.7751876, -0.15980315)
+bones/6/rotation = Quaternion(-0.55200946, -0.03687355, 0.05607143, 0.8311329)
+bones/7/rotation = Quaternion(-0.041067578, 0.0005191255, -0.030426053, 0.99869287)
+bones/8/rotation = Quaternion(0.03197346, -1.0852765e-08, 0.001848272, 0.99948704)
+
+[node name="name" type="Label3D" parent="VisualPivot/gondolar" unique_id=688097202]
+transform = Transform3D(-0.52392644, 0, 0.8517635, 0, 1, 0, -0.8517635, 0, -0.52392644, 0, 3.529, 0)
+text = "Gondolar"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="VisualPivot/gondolar" unique_id=1872967630]
+physics_material_override = SubResource("PhysicsMaterial_bsrkr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualPivot/gondolar/StaticBody3D" unique_id=211921416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6044495, 0.03819573)
+shape = SubResource("CapsuleShape3D_gcvqh")
+
+[editable path="VisualPivot/gondolar"]

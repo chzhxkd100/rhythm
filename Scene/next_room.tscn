@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://c5ob0mcqibhsn"]
+
+[ext_resource type="Script" uid="uid://cq0k8frcb5anx" path="res://Script/Level/Room.cs" id="1_cvro2"]
+[ext_resource type="Texture2D" uid="uid://bjt8ra1l3hcl6" path="res://Texture/stained_pine_1k.gltf/textures/stained_pine_diff_1k.jpg" id="1_pacm0"]
+[ext_resource type="Texture2D" uid="uid://c86fyaqltutij" path="res://Texture/stained_pine_1k.gltf/textures/stained_pine_arm_1k.jpg" id="2_ign7j"]
+[ext_resource type="Texture2D" uid="uid://utlcbte2mf3t" path="res://Texture/stained_pine_1k.gltf/textures/stained_pine_nor_gl_1k.jpg" id="3_c5e8c"]
+[ext_resource type="Texture2D" uid="uid://c0y6qutb7rfog" path="res://Texture/kenney_retro-textures-fantasy/PNG/floor_ground_dirt.png" id="4_c5e8c"]
+[ext_resource type="PackedScene" uid="uid://cqe2fgtmxfq62" path="res://Scene/player.tscn" id="4_ign7j"]
+[ext_resource type="PackedScene" uid="uid://dpw14xy3vbx02" path="res://Scene/portal.tscn" id="5_c5e8c"]
+[ext_resource type="Texture2D" uid="uid://dlwdj8l0r636h" path="res://Texture/kenney_retro-textures-fantasy/PNG/wall_stone.png" id="5_cvro2"]
+
+[sub_resource type="Environment" id="Environment_next"]
+background_mode = 1
+background_color = Color(0.1, 0.1, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvro2"]
+albedo_texture = ExtResource("4_c5e8c")
+uv1_scale = Vector3(0.43, 0.43, 0.43)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hk0ce"]
+albedo_texture = ExtResource("5_cvro2")
+uv1_scale = Vector3(0.17, 0.17, 0.17)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jcnq1"]
+albedo_texture = ExtResource("1_pacm0")
+metallic = 1.0
+metallic_texture = ExtResource("2_ign7j")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_ign7j")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_c5e8c")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[node name="NextRoom" type="Node3D" unique_id=1273205098]
+script = ExtResource("1_cvro2")
+PortalPath = NodePath("Portal")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1003313845]
+environment = SubResource("Environment_next")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1870131052]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 5, 0)
+shadow_enabled = true
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1038604598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -5)
+text = "Welcome to the Next Room!
+You've cleared the tutorial."
+font_size = 64
+
+[node name="Player" parent="." unique_id=317407591 instance=ExtResource("4_ign7j")]
+
+[node name="Portal" parent="." unique_id=1501163637 instance=ExtResource("5_c5e8c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8413754, 2.406597, -4.622239)
+NextScenePath = "uid://naspsaah1onr"
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1519735424]
+transform = Transform3D(10.978101, 0, 0, 0, 1, 0, 0, 0, 2.407688, -0.50490355, 0, 6.038416)
+size = Vector3(4.1163063, 1, 20.47914)
+material = SubResource("StandardMaterial3D_cvro2")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=935940072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.644108, 10.206971, 5.3257055)
+material_override = SubResource("StandardMaterial3D_hk0ce")
+size = Vector3(7.865753, 20.513428, 9.685364)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1682311448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.649097, 7.73946, 15.580082)
+size = Vector3(7.865753, 16.997803, 9.685364)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=415559723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.28717, 8.574066, -1.9296207)
+size = Vector3(21.202148, 16.48825, 31.936188)
+material = SubResource("StandardMaterial3D_jcnq1")

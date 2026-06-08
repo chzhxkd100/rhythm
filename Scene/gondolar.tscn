@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dy6i7x5bdke6x"]
+
+[ext_resource type="PackedScene" uid="uid://boug30y1yh56c" path="res://Model/gondolar.glb" id="1_bsrkr"]
+[ext_resource type="Script" uid="uid://ucib62qa330" path="res://Script/Gondolar.cs" id="1_gcvqh"]
+
+[node name="gondolar" unique_id=71589564 instance=ExtResource("1_bsrkr")]
+script = ExtResource("1_gcvqh")
+
+[node name="Skeleton3D" parent="아마츄어" parent_id_path=PackedInt32Array(276925907) index="0" unique_id=1600848447]
+bones/0/position = Vector3(0.092957936, 2.1811695, 0.008543541)
+bones/0/rotation = Quaternion(0.06786742, -7.5340395e-05, 0.066798955, 0.99545574)
+bones/1/position = Vector3(0.09295789, 2.18117, 0.008543533)
+bones/1/rotation = Quaternion(-0.7567308, 0.056926154, 0.3863143, 0.52428925)
+bones/2/rotation = Quaternion(-0.49449626, 0.052364707, 0.14022103, 0.85619473)
+bones/3/rotation = Quaternion(0.006782122, 0.0103938235, 0.009883928, 0.9998742)
+bones/4/rotation = Quaternion(0.0007657663, 0.0029818914, -0.013600587, 0.99990284)
+bones/5/position = Vector3(0.09295792, 2.1811697, 0.00854352)
+bones/5/rotation = Quaternion(0.32746828, 0.48090398, 0.7854755, -0.21100795)
+bones/6/rotation = Quaternion(-0.47535035, 0.11126456, 0.13122264, 0.8628111)
+bones/7/rotation = Quaternion(-0.02781105, -0.012109689, -0.17044084, 0.98490095)
+bones/8/rotation = Quaternion(-0.038722586, -0.008429501, -0.17793222, 0.9832445)

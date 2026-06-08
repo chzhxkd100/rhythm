@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cqe2fgtmxfq62"]
+
+[ext_resource type="Script" uid="uid://rmvtus3gykhb" path="res://Script/Player/Player.cs" id="1_2n0a1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b8n5a"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1247638952]
+script = ExtResource("1_2n0a1")
+Speed = 4.0
+JumpVelocity = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1994545283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_b8n5a")
+
+[node name="CameraHead" type="Node3D" parent="." unique_id=182269400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraHead" unique_id=149408554]
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraHead/Camera3D" unique_id=249965486]
+target_position = Vector3(0, -0.5, -2)
